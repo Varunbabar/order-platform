@@ -18,10 +18,5 @@ When someone places an order, the order service saves it and sends out a message
 Java and Spring Boot for most services, Node.js for notifications, MongoDB for storage, RabbitMQ for the messages, and Docker to run everything.
 
 ## Status
+Working on it.
 
-Just getting started. The project structure is in place and user-service is next. This section will be updated as each part starts working.
-
-## Running it
-
-Not ready yet. Once it is, the goal is a single command that starts all the services together.
-'@ | Set-Content -Encoding ascii README.md
