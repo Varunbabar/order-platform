@@ -6,14 +6,19 @@ import java.math.BigDecimal;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 @Document(collection = "payments")
 public class Payment {
 
     @Id
     private String id;
-
+@NotBlank
     private String orderId;
-
+@NotNull 
+@Positive
     private BigDecimal amount;
 
     private PaymentStatus status;
