@@ -27,4 +27,19 @@ public class PaymentExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
+
+@ExceptionHandler({IllegalStateException.class, IllegalArgumentException.class})
+public ResponseEntity<Map<String, Object>> handleInvalidPaymentUpdate(
+        RuntimeException ex,
+        HttpServletRequest request) {
+
+    Map<String, Object> error = Map.of(
+            "timestamp", LocalDateTime.now(),
+            "status", 400,
+            "message", ex.getMessage(),
+            "path", request.getRequestURI()
+    );
+
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+}
 }
